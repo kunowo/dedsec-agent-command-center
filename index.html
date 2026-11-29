@@ -19,8 +19,68 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 .view{display:none}.view.active{display:block}.tabs{display:flex;gap:6px;overflow:auto;padding:3px 0 5px;margin:16px 0 2px;scrollbar-width:none}.tabs button{flex:1;min-width:max-content;border:1px solid var(--line);background:#0d1722;color:var(--muted);border-radius:9px;padding:9px 12px;font:700 9px ui-monospace,monospace}.tabs button.active{background:#14302e;border-color:#347b70;color:var(--cyan)}.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.empty strong{display:block;color:#c3d6de;margin-bottom:5px}
 @media(min-width:600px){body{padding-top:26px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:24px}.hero h2{font-size:30px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
+<style id="dedsec-noir-overhaul">
+:root{color-scheme:dark;--bg:#000;--panel:#080808;--panel2:#0f0f0f;--line:#262626;--cyan:#fff;--green:#fff;--blue:#fff;--red:#fff;--amber:#fff;--muted:#7a7a7a;--fg:#fff;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff;font-family:Consolas,"JetBrains Mono",ui-monospace,monospace}
+body{padding:calc(10px + var(--safe-top)) 12px calc(14px + var(--safe-bottom));overflow-x:hidden;background-color:#000;background-image:radial-gradient(#292929 .55px,transparent .7px);background-size:5px 5px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background:linear-gradient(90deg,transparent 49.9%,#222 50%,transparent 50.1%);background-size:48px 100%;mask-image:linear-gradient(90deg,#000,transparent 25%,transparent 75%,#000)}
+.app{width:min(100%,1680px);max-width:none;margin:0 auto;display:grid;grid-template-columns:minmax(230px,.82fr) minmax(360px,1.45fr) minmax(230px,.82fr);grid-template-areas:"top top top" "hero hero hero" "tabs tabs tabs" "overview overview overview" "agents tasks history" "errors errors errors" "foot foot foot";gap:9px;position:relative}
+.top{grid-area:top;min-height:45px;margin:0;padding:7px 10px;border:1px solid var(--line);background:#050505;display:flex;justify-content:space-between}
+.brand{gap:10px}.sigil{width:30px;height:30px;border:1px solid #fff;border-radius:0;background:#fff;color:#000;box-shadow:none;font:800 17px Consolas,monospace}.eyebrow,.hero small{font:700 9px/1.4 Consolas,monospace;letter-spacing:.2em;color:#aaa}.top h1{font:800 12px Consolas,monospace;letter-spacing:.14em;margin:2px 0}
+.connection{border:1px solid var(--line);border-radius:0;background:#080808;color:#aaa;padding:6px 8px;font:9px Consolas,monospace}.dot{width:6px;height:6px;border-radius:0;background:#fff;box-shadow:none}
+.hero{grid-area:hero;border:1px solid #555;border-radius:0;padding:14px 18px;background:#080808;box-shadow:none;min-height:94px}
+.hero:after{width:110px;height:110px;border:1px solid #333;border-radius:0;right:10px;top:-52px;box-shadow:18px 18px 0 -17px #fff,38px 38px 0 -37px #777}
+.hero-row{align-items:center}.hero h2{font:800 clamp(20px,3vw,34px)/1.02 Consolas,monospace;letter-spacing:-.06em;margin:7px 0}.hero p{font:11px/1.5 Consolas,monospace;color:#999;max-width:560px}.hero-code{font:700 9px/1.8 Consolas,monospace;color:#aaa}.hero-code span{color:#fff!important}
+.tabs{grid-area:tabs;margin:0;padding:0;gap:0;border-bottom:1px solid #555;overflow-x:auto}
+.tabs button{border:1px solid var(--line);border-bottom:0;border-radius:0;background:#080808;color:#777;padding:10px 15px;font:700 9px Consolas,monospace;letter-spacing:.14em}
+.tabs button.active{background:#fff;border-color:#fff;color:#000}
+.view{min-width:0}.view.active{display:block}
+#overview{grid-area:overview;display:grid;grid-template-columns:minmax(220px,.9fr) minmax(300px,1.35fr) minmax(220px,.9fr);grid-template-areas:"telemetry telemetry telemetry" "metrics metrics metrics" "roster objective ops";gap:9px;align-items:start}
+#overview>.section-head:first-child{grid-area:telemetry;margin:2px 0 0;padding:5px 8px;border-left:2px solid #fff;background:#080808}
+#overview>.metrics{grid-area:metrics;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#262626;border:1px solid #262626}
+.metric{min-height:84px;padding:11px 12px;border:0;border-radius:0;background:#080808}
+.metric:after{display:none}.metric .label{font:700 8px Consolas,monospace;letter-spacing:.15em;color:#888}.metric strong{font:700 25px Consolas,monospace;color:#fff!important;margin:8px 0 2px}.metric .sub{font:9px Consolas,monospace;color:#777}
+#overview>.panel{grid-area:roster;margin:0;border:1px solid var(--line);border-radius:0;padding:12px;background:#080808;min-height:210px}
+.panel-title{margin-bottom:10px}.panel-title b,.section-head h3{font:800 9px Consolas,monospace;letter-spacing:.16em;color:#eee}.tag{border:1px solid #555;border-radius:0;background:#111;color:#fff;padding:4px 6px;font:700 8px Consolas,monospace}
+.agent{gap:9px;padding:9px 0;border-top:1px solid #202020}.avatar{width:26px;height:26px;border:1px solid #555;border-radius:0;background:#111;color:#fff;font:700 11px Consolas,monospace}.agent-info b{font:700 10px Consolas,monospace;color:#fff}.agent-info small{font:8px/1.5 Consolas,monospace;color:#888}.state{border:1px solid #555;border-radius:0;background:#111;color:#fff;font:700 8px Consolas,monospace;padding:4px 5px}.state.online{border-color:#fff;background:#fff;color:#000}
+#overview:after{grid-area:objective;content:"CURRENT OBJECTIVE  //  AWAITING TASK SELECTION\A\ASelect TASKS to inspect the latest verified task events.\A\AExecution details are shown only when published by an agent.";white-space:pre-wrap;display:block;min-height:210px;padding:14px;border:1px solid #444;background:#050505;color:#aaa;font:10px/1.9 Consolas,monospace;letter-spacing:.03em}
+#overview>.section-head:nth-of-type(2){grid-area:ops;margin:0;padding:5px 8px;background:#080808;border-left:2px solid #777}
+.actions{grid-area:ops;display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0;background:#262626;border:1px solid #262626}
+.action{min-height:66px;padding:9px;border:0;border-radius:0;background:#080808;color:#fff;font:700 10px Consolas,monospace}
+.action:active{transform:none;background:#fff;color:#000;border-color:#fff}.action .ico{width:22px;height:22px;border:1px solid #555;border-radius:0;background:#111;color:#fff;font:700 10px Consolas,monospace}
+.action small{font:8px Consolas,monospace;color:#888}
+.primary{border:1px solid #777;border-radius:0;background:#fff;color:#000;padding:12px;font:800 9px Consolas,monospace;letter-spacing:.13em;box-shadow:none}
+#overview>.primary{grid-area:ops;margin-top:0;align-self:end}
+#agents{grid-area:agents}#tasks{grid-area:tasks}#history{grid-area:history}#errors{grid-area:errors}
+#agents,#tasks,#history,#errors{border:1px solid var(--line);background:#070707;padding:12px}
+#agents .panel,#tasks .panel,#history .panel,#errors .panel{border:0;border-top:1px solid #333;border-radius:0;background:transparent;padding:8px 0;margin:8px 0}
+#agents .section-head,#tasks .section-head,#history .section-head,#errors .section-head{margin:0 0 10px}
+.empty{padding:18px 8px;color:#888;font:9px/1.8 Consolas,monospace}.empty strong{color:#fff}
+.foot{grid-area:foot;margin:2px 0 0;padding:8px;border-top:1px solid #333;color:#777;font:8px Consolas,monospace;letter-spacing:.12em}
+#boot-screen{position:fixed;z-index:9999;inset:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font:11px/2 Consolas,monospace;letter-spacing:.06em;transition:opacity .28s ease,visibility .28s ease}
+#boot-screen .boot-inner{width:min(620px,100%);border-left:1px solid #fff;padding:12px 18px;min-height:110px}
+#boot-screen .boot-line{opacity:0;animation:bootline .12s forwards}
+#boot-screen .boot-line:nth-child(2){animation-delay:.22s}#boot-screen .boot-line:nth-child(3){animation-delay:.48s}#boot-screen .boot-line:nth-child(4){animation-delay:.72s}
+#boot-screen .boot-mark{color:#888}
+#boot-screen.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes bootline{to{opacity:1}}
+.app{animation:hudReveal .65s cubic-bezier(.16,1,.3,1) both;animation-delay:.65s}
+@keyframes hudReveal{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(8px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "hero" "tabs" "overview" "agents" "tasks" "history" "errors" "foot"}#overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"telemetry telemetry" "metrics metrics" "roster roster" "objective ops"}#overview:after{min-height:150px}.actions{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){body{padding-left:7px;padding-right:7px}.hero{padding:12px}.hero h2{font-size:23px}.hero-code{font-size:8px}.tabs button{padding:9px 11px;font-size:8px}#overview{grid-template-columns:minmax(0,1fr);grid-template-areas:"telemetry" "metrics" "roster" "objective" "ops"}#overview>.metrics{grid-template-columns:1fr 1fr}.metric{min-height:74px}.actions{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#overview{grid-template-rows:auto auto auto auto auto}
+#overview>.panel{grid-column:1;grid-row:3 / span 3}
+#overview:after{grid-column:2;grid-row:3 / span 3}
+#overview>.section-head:nth-of-type(2){grid-column:3;grid-row:3}
+#overview>.actions{grid-column:3;grid-row:4}
+#overview>.primary{grid-column:3;grid-row:5}
+@media(max-width:900px){#overview{grid-template-rows:auto auto auto auto auto}#overview>.panel{grid-column:1 / -1;grid-row:3}#overview:after{grid-column:1;grid-row:4}#overview>.section-head:nth-of-type(2){grid-column:2;grid-row:4}#overview>.actions{grid-column:2;grid-row:4;align-self:end;margin-top:32px}#overview>.primary{grid-column:2;grid-row:5}}
+@media(max-width:560px){#overview>.panel,#overview:after,#overview>.section-head:nth-of-type(2),#overview>.actions,#overview>.primary{grid-column:1;grid-row:auto}#overview>.actions{margin-top:0}}
+</style>
 </head>
 <body>
+<div id="boot-screen" aria-hidden="true"><div class="boot-inner"><div class="boot-line"><span class="boot-mark">[ OK ]</span> INITIALIZING AGENT TELEMETRY BRIDGE...</div><div class="boot-line"><span class="boot-mark">[ OK ]</span> BINDING LOCAL WORKER HOOKS...</div><div class="boot-line"><span class="boot-mark">[ OK ]</span> RESTORING COMMAND SURFACE...</div><div class="boot-line"><span class="boot-mark">[ READY ]</span> DEDSEC OPERATIONS HUD</div><div style="margin-top:10px;color:#666">PRESS ANY KEY TO SKIP // AUTO-START 1.5S</div></div></div>
 <main class="app">
 <header class="top"><div class="brand"><div class="sigil">D</div><div><div class="eyebrow">DEDSEC // SYSTEMS</div><h1>COMMAND CENTER</h1></div></div><div class="connection"><i class="dot"></i><span id="connection">TELEGRAM LINK</span></div></header>
 <section class="hero"><div class="hero-row"><div><small>OPERATIONS CONTROL // 01</small><h2>All systems.<br>One command.</h2><p>Monitor agent availability, task flow, and system events from one compact control surface.</p></div><div class="hero-code">SECURE<br>RELAY<br><span style="color:var(--green)"> READY</span></div></div></section>
@@ -78,6 +138,9 @@ function go(view){q('.view').forEach(x=>x.classList.toggle('active',x.id===view)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-command],.sync,#sync');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.command||b.dataset.sync||'refresh';const v=({active:'tasks',agents:'agents',history:'history',errors:'errors',refresh:'overview'})[a]||'overview';go(v);sync()},true);
 if(ok){sync();setInterval(sync,5000)}else{q('#agentNetwork').innerHTML=blank('Telegram authentication required','Open this page from the bot reply keyboard.')}
 })();
+</script>
+<script>
+(()=>{const boot=document.getElementById('boot-screen');if(!boot)return;let closed=false;const close=()=>{if(closed)return;closed=true;boot.classList.add('done');setTimeout(()=>boot.remove(),350)};const timer=setTimeout(close,1500);const skip=()=>{clearTimeout(timer);close()};boot.addEventListener('click',skip,{once:true});document.addEventListener('keydown',skip,{once:true});window.addEventListener('load',()=>setTimeout(close,1500),{once:true})})();
 </script>
 </body></html>
 
