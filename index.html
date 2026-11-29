@@ -28,15 +28,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 <section id="overview" class="view active">
 <div class="section-head"><h3>LIVE TELEMETRY</h3><span id="clock">--:--:--</span></div>
 <div class="metrics">
-<div class="metric green"><div class="label">AGENTS ONLINE</div><strong>--</strong><div class="sub">Awaiting bot sync</div></div>
-<div class="metric cyan"><div class="label">ACTIVE TASKS</div><strong>--</strong><div class="sub">Awaiting bot sync</div></div>
-<div class="metric red"><div class="label">ERRORS</div><strong>--</strong><div class="sub">Awaiting bot sync</div></div>
-<div class="metric blue"><div class="label">COMPLETED</div><strong>--</strong><div class="sub">Awaiting bot sync</div></div>
+<div class="metric green"><div class="label">AGENTS ONLINE</div><strong id="mAgents">--</strong><div class="sub">Verified sessions</div></div>
+<div class="metric cyan"><div class="label">ACTIVE TASKS</div><strong id="mTasks">--</strong><div class="sub">Currently executing</div></div>
+<div class="metric red"><div class="label">ERRORS</div><strong id="mErrors">--</strong><div class="sub">Reported failures</div></div>
+<div class="metric blue"><div class="label">COMPLETED</div><strong id="mCompleted">--</strong><div class="sub">Recorded completions</div></div>
 </div>
 <div class="panel"><div class="panel-title"><b>AGENT NETWORK</b><span class="tag">LOCAL RELAY</span></div>
-<div class="agent"><div class="avatar">C</div><div class="agent-info"><b>ChatGPT Main</b><small>Current assistant session</small></div><span class="state">SYNC REQUIRED</span></div>
-<div class="agent"><div class="avatar">E</div><div class="agent-info"><b>Extension Agent</b><small>External coding agent</small></div><span class="state">SYNC REQUIRED</span></div>
-<div class="empty">Live status is intentionally not guessed. Request a sync from the bot to refresh the Telegram dashboard.</div></div>
+<div id="agentNetwork"><div class="empty">Connecting to private relay...</div></div></div>
 <div class="section-head"><h3>QUICK OPERATIONS</h3><span>4 COMMANDS</span></div>
 <div class="actions">
 <button class="action" data-command="active"><span class="ico">A</span><span>Active tasks<small>Inspect current work</small></span></button>
@@ -46,10 +44,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 </div>
 <button class="primary" id="sync"> &nbsp; REQUEST LIVE SYNC FROM TELEGRAM BOT</button>
 </section>
-<section id="agents" class="view"><div class="section-head"><h3>AGENT REGISTRY</h3><span>2 EXPECTED SLOTS</span></div><div class="panel"><div class="empty"><strong>Awaiting verified agent presence</strong>Agent presence is reported by the local watcher. An open app window alone is not proof that an agent is actively executing a task.</div></div><button class="primary sync" data-sync="agents">SYNC AGENT STATUS</button></section>
-<section id="tasks" class="view"><div class="section-head"><h3>ACTIVE OPERATIONS</h3><span>TASK STREAM</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request a live sync to load current tasks in the Telegram dashboard.</div></div><button class="primary sync" data-sync="active">SYNC TASKS</button></section>
-<section id="history" class="view"><div class="section-head"><h3>MISSION ARCHIVE</h3><span>COMPLETED</span></div><div class="panel"><div class="empty"><strong>History is waiting</strong>Open the bot history view to inspect completed work.</div></div><button class="primary sync" data-sync="history">LOAD HISTORY</button></section>
-<section id="errors" class="view"><div class="section-head"><h3>FAULT MONITOR</h3><span>ERROR LOG</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request the latest error report from the bot.</div></div><button class="primary sync" data-sync="errors">LOAD ERROR REPORT</button></section>
+<section id="agents" class="view"><div class="section-head"><h3>AGENT REGISTRY</h3><span>2 EXPECTED SLOTS</span></div><div class="panel" id="agentRegistry"><div class="empty">Awaiting authenticated snapshot...</div></div><button class="primary sync" data-sync="agents">SYNC AGENT STATUS</button></section>
+<section id="tasks" class="view"><div class="section-head"><h3>ACTIVE OPERATIONS</h3><span>TASK STREAM</span></div><div class="panel" id="activeList"><div class="empty">Awaiting authenticated snapshot...</div></div><button class="primary sync" data-sync="active">SYNC TASKS</button></section>
+<section id="history" class="view"><div class="section-head"><h3>MISSION ARCHIVE</h3><span>COMPLETED</span></div><div class="panel" id="historyList"><div class="empty">Awaiting authenticated snapshot...</div></div><button class="primary sync" data-sync="history">LOAD HISTORY</button></section>
+<section id="errors" class="view"><div class="section-head"><h3>FAULT MONITOR</h3><span>ERROR LOG</span></div><div class="panel" id="errorList"><div class="empty">Awaiting authenticated snapshot...</div></div><button class="primary sync" data-sync="errors">LOAD ERROR REPORT</button></section>
 <footer class="foot"><span>DEDSEC AGENT MONITOR // WEBAPP</span><span>BUILD 1.0.0</span></footer>
 </main>
 <script>
@@ -61,6 +59,24 @@ $$('[data-command]').forEach(b=>b.addEventListener('click',()=>request(b.dataset
 $$('.sync').forEach(b=>b.addEventListener('click',()=>request(b.dataset.sync||'refresh')));
 $('#sync').addEventListener('click',()=>request('refresh'));
 function tick(){$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false})}tick();setInterval(tick,1000);
+})();
+</script>
+<script>
+(()=>{
+const tg=window.Telegram&&window.Telegram.WebApp;
+const ok=!!(tg&&tg.platform&&tg.platform!=='unknown'&&tg.initData);
+const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+let base='',data=null;
+const esc=v=>String(v==null?'':v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+const blank=(a,b)=>'<div class="empty"><strong>'+esc(a)+'</strong>'+esc(b)+'</div>';
+const status=s=>(s==='ONLINE'||s==='WORKING')?'state online':'state';
+function agents(list){if(!list||!list.length)return blank('No agent events','No verified presence event has been published.');return list.map(a=>'<div class="agent"><div class="avatar">'+esc((a.name||'?').slice(0,1))+'</div><div class="agent-info"><b>'+esc(a.name)+'</b><small>'+esc(a.task||'No task details')+'</small></div><span class="'+status(a.status)+'">'+esc(a.status)+'</span></div>').join('')}
+function tasks(list,title){if(!list||!list.length)return blank(title,'No matching events have been reported.');return list.map(t=>'<div class="agent"><div class="agent-info"><b>'+esc(t.task)+'</b><small>'+esc(t.agent)+' · '+esc(t.time)+' · '+esc(t.id)+'</small><small>'+esc(t.message)+'</small></div><span class="'+status(t.status)+'">'+esc(t.status)+'</span></div>').join('')}
+function render(d){data=d;q('#mAgents').textContent=d.metrics.agentsOnline;q('#mTasks').textContent=d.metrics.activeTasks;q('#mErrors').textContent=d.metrics.errors;q('#mCompleted').textContent=d.metrics.completed;q('#agentNetwork').innerHTML=agents(d.agents);q('#agentRegistry').innerHTML=agents(d.agents);q('#activeList').innerHTML=tasks(d.activeTasks,'No active tasks');q('#historyList').innerHTML=tasks(d.history,'No completed tasks');q('#errorList').innerHTML=tasks(d.errors,'No reported errors');q('#connection').textContent='LIVE RELAY · '+new Date(d.serverTime).toLocaleTimeString('en-GB',{hour12:false})}
+async function sync(){if(!ok)return;try{if(!base){const c=await fetch('./api-config.json?ts='+Date.now(),{cache:'no-store'});if(!c.ok)throw Error('API config unavailable');base=(await c.json()).apiBase.replace(/\/+$/,'');if(!base.startsWith('https://'))throw Error('Invalid API endpoint')}const r=await fetch(base+'/api/snapshot',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'true'},body:JSON.stringify({initData:tg.initData}),cache:'no-store'});if(!r.ok)throw Error(r.status===401?'Telegram session expired':'Relay HTTP '+r.status);const d=await r.json();if(!d.ok)throw Error('Invalid relay response');render(d)}catch(e){q('#connection').textContent='RELAY ERROR';if(!data){q('#agentNetwork').innerHTML=blank('Private relay unavailable',e.message);q('#agentRegistry').innerHTML=blank('Connection failed',e.message)}}}
+function go(view){q('.view').forEach(x=>x.classList.toggle('active',x.id===view));q('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-command],.sync,#sync');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.command||b.dataset.sync||'refresh';const v=({active:'tasks',agents:'agents',history:'history',errors:'errors',refresh:'overview'})[a]||'overview';go(v);sync()},true);
+if(ok){sync();setInterval(sync,5000)}else{q('#agentNetwork').innerHTML=blank('Telegram authentication required','Open this page from the bot reply keyboard.')}
 })();
 </script>
 </body></html>
