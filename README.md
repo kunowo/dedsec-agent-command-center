@@ -12,3 +12,5 @@ The bot exposes the app through a persistent reply-keyboard Web App button. The 
 The UI deliberately shows placeholders until a verified bot snapshot is loaded; it never invents agent counts.
 
 GitHub Pages is enabled on this repository and deployed by Actions.
+
+Pages deployment source: main branch root.
