@@ -46,10 +46,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 </div>
 <button class="primary" id="sync">â†» &nbsp; REQUEST LIVE SYNC FROM TELEGRAM BOT</button>
 </section>
-<section id="agents" class="view"><div class="section-head"><h3>AGENT REGISTRY</h3><span>2 EXPECTED SLOTS</span></div><div class="panel"><div class="empty"><strong>Awaiting verified agent presence</strong>Agent presence is reported by the local watcher. An open app window alone is not proof that an agent is actively executing a task.</div></div><button class="primary sync">â†» &nbsp; SYNC AGENT STATUS</button></section>
-<section id="tasks" class="view"><div class="section-head"><h3>ACTIVE OPERATIONS</h3><span>TASK STREAM</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request a live sync to load current tasks in the Telegram dashboard.</div></div><button class="primary sync">â†» &nbsp; SYNC TASKS</button></section>
-<section id="history" class="view"><div class="section-head"><h3>MISSION ARCHIVE</h3><span>COMPLETED</span></div><div class="panel"><div class="empty"><strong>History is waiting</strong>Open the bot history view to inspect completed work.</div></div><button class="primary sync">â†» &nbsp; LOAD HISTORY</button></section>
-<section id="errors" class="view"><div class="section-head"><h3>FAULT MONITOR</h3><span>ERROR LOG</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request the latest error report from the bot.</div></div><button class="primary sync">â†» &nbsp; LOAD ERROR REPORT</button></section>
+<section id="agents" class="view"><div class="section-head"><h3>AGENT REGISTRY</h3><span>2 EXPECTED SLOTS</span></div><div class="panel"><div class="empty"><strong>Awaiting verified agent presence</strong>Agent presence is reported by the local watcher. An open app window alone is not proof that an agent is actively executing a task.</div></div><button class="primary sync" data-sync="agents">SYNC AGENT STATUS</button></section>
+<section id="tasks" class="view"><div class="section-head"><h3>ACTIVE OPERATIONS</h3><span>TASK STREAM</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request a live sync to load current tasks in the Telegram dashboard.</div></div><button class="primary sync" data-sync="active">SYNC TASKS</button></section>
+<section id="history" class="view"><div class="section-head"><h3>MISSION ARCHIVE</h3><span>COMPLETED</span></div><div class="panel"><div class="empty"><strong>History is waiting</strong>Open the bot history view to inspect completed work.</div></div><button class="primary sync" data-sync="history">LOAD HISTORY</button></section>
+<section id="errors" class="view"><div class="section-head"><h3>FAULT MONITOR</h3><span>ERROR LOG</span></div><div class="panel"><div class="empty"><strong>No snapshot loaded</strong>Request the latest error report from the bot.</div></div><button class="primary sync" data-sync="errors">LOAD ERROR REPORT</button></section>
 <footer class="foot"><span>DEDSEC AGENT MONITOR // WEBAPP</span><span>BUILD 1.0.0</span></footer>
 </main>
 <script>
@@ -64,4 +64,5 @@ function tick(){$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{h
 })();
 </script>
 </body></html>
+
 
