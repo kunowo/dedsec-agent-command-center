@@ -53,10 +53,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 <footer class="foot"><span>DEDSEC AGENT MONITOR // WEBAPP</span><span>BUILD 1.0.0</span></footer>
 </main>
 <script>
-(()=>{const tg=window.Telegram?.WebApp;const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#070b12');tg.setBackgroundColor('#070b12');tg.enableClosingConfirmation()}catch{}$('#connection').textContent='TELEGRAM LINK ACTIVE'}else{$('#connection').textContent='BROWSER PREVIEW'}
+(()=>{const tg=window.Telegram?.WebApp;const inTelegram=!!(tg&&tg.platform&&tg.platform!=='unknown');const $=s=>document.querySelector(s);const $=s=>[...document.querySelectorAll(s)];if(tg){tg.ready();if(inTelegram){tg.expand();try{tg.setHeaderColor('#070b12');tg.setBackgroundColor('#070b12');tg.enableClosingConfirmation()}catch{}}}$('#connection').textContent=inTelegram?'TELEGRAM SESSION':'BROWSER PREVIEW'
 function show(view){$$('.view').forEach(x=>x.classList.toggle('active',x.id===view));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
-function request(action){if(!tg){alert('Open this page inside Telegram to send commands to the bot.');return}const payload=JSON.stringify({v:1,action,source:'dedsec-mini-app',ts:Date.now()});try{tg.HapticFeedback?.impactOccurred('light');tg.sendData(payload)}catch(e){alert('Unable to send command: '+e.message)}}
+function request(action){if(!inTelegram){alert('Open this page inside Telegram to send commands to the bot.');return}const payload=JSON.stringify({v:1,action,source:'dedsec-mini-app',ts:Date.now()});try{tg.HapticFeedback?.impactOccurred('light');tg.sendData(payload)}catch(e){alert('Unable to send command: '+e.message)}}
 $$('[data-command]').forEach(b=>b.addEventListener('click',()=>request(b.dataset.command)));
 $$('.sync').forEach(b=>b.addEventListener('click',()=>request(b.dataset.sync||'refresh')));
 $('#sync').addEventListener('click',()=>request('refresh'));
