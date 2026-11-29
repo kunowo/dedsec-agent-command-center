@@ -22,7 +22,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 </head>
 <body>
 <main class="app">
-<header class="top"><div class="brand"><div class="sigil"></div><div><div class="eyebrow">DEDSEC // SYSTEMS</div><h1>COMMAND CENTER</h1></div></div><div class="connection"><i class="dot"></i><span id="connection">TELEGRAM LINK</span></div></header>
+<header class="top"><div class="brand"><div class="sigil">D</div><div><div class="eyebrow">DEDSEC // SYSTEMS</div><h1>COMMAND CENTER</h1></div></div><div class="connection"><i class="dot"></i><span id="connection">TELEGRAM LINK</span></div></header>
 <section class="hero"><div class="hero-row"><div><small>OPERATIONS CONTROL // 01</small><h2>All systems.<br>One command.</h2><p>Monitor agent availability, task flow, and system events from one compact control surface.</p></div><div class="hero-code">SECURE<br>RELAY<br><span style="color:var(--green)"> READY</span></div></div></section>
 <nav class="tabs" aria-label="Sections"><button class="active" data-view="overview">OVERVIEW</button><button data-view="agents">AGENTS</button><button data-view="tasks">TASKS</button><button data-view="history">HISTORY</button><button data-view="errors">ERRORS</button></nav>
 <section id="overview" class="view active">
@@ -34,15 +34,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;ba
 <div class="metric blue"><div class="label">COMPLETED</div><strong>--</strong><div class="sub">Awaiting bot sync</div></div>
 </div>
 <div class="panel"><div class="panel-title"><b>AGENT NETWORK</b><span class="tag">LOCAL RELAY</span></div>
-<div class="agent"><div class="avatar"></div><div class="agent-info"><b>ChatGPT Main</b><small>Current assistant session</small></div><span class="state">SYNC REQUIRED</span></div>
-<div class="agent"><div class="avatar"></div><div class="agent-info"><b>Extension Agent</b><small>External coding agent</small></div><span class="state">SYNC REQUIRED</span></div>
+<div class="agent"><div class="avatar">C</div><div class="agent-info"><b>ChatGPT Main</b><small>Current assistant session</small></div><span class="state">SYNC REQUIRED</span></div>
+<div class="agent"><div class="avatar">E</div><div class="agent-info"><b>Extension Agent</b><small>External coding agent</small></div><span class="state">SYNC REQUIRED</span></div>
 <div class="empty">Live status is intentionally not guessed. Request a sync from the bot to refresh the Telegram dashboard.</div></div>
 <div class="section-head"><h3>QUICK OPERATIONS</h3><span>4 COMMANDS</span></div>
 <div class="actions">
-<button class="action" data-command="active"><span class="ico"></span><span>Active tasks<small>Inspect current work</small></span></button>
-<button class="action" data-command="agents"><span class="ico"></span><span>Agent status<small>Check availability</small></span></button>
-<button class="action" data-command="history"><span class="ico"></span><span>Task history<small>Recent completions</small></span></button>
-<button class="action" data-command="errors"><span class="ico"></span><span>Error center<small>Review failures</small></span></button>
+<button class="action" data-command="active"><span class="ico">A</span><span>Active tasks<small>Inspect current work</small></span></button>
+<button class="action" data-command="agents"><span class="ico">S</span><span>Agent status<small>Check availability</small></span></button>
+<button class="action" data-command="history"><span class="ico">H</span><span>Task history<small>Recent completions</small></span></button>
+<button class="action" data-command="errors"><span class="ico">!</span><span>Error center<small>Review failures</small></span></button>
 </div>
 <button class="primary" id="sync"> &nbsp; REQUEST LIVE SYNC FROM TELEGRAM BOT</button>
 </section>
