@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -110,7 +110,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 </div>
 <div class="panel"><div class="panel-title"><b>AGENT NETWORK</b><span class="tag">LOCAL RELAY</span></div>
 <div id="agentNetwork"><div class="empty">Connecting to private relay...</div></div></div>
-<div id="live-objective" class="panel"><div class="panel-title"><b>CURRENT OBJECTIVE</b><span class="tag">VERIFIED EVENT</span></div><div id="objectiveContent" class="objective-content"><div class="empty">Awaiting authenticated task data...</div></div><div class="objective-meta"><div><small>STEP</small><b id="objectiveStep">—</b></div><div><small>TARGET FILE</small><b id="objectiveFile">—</b></div><div><small>COMMAND</small><code id="objectiveCommand">—</code></div></div><div class="progress-track"><i id="objectiveProgress"></i></div><div class="progress-label"><span id="objectiveProgressText">PROGRESS NOT REPORTED</span><span id="objectiveStatus">WAITING</span></div><div class="output-block"><small>LAST REPORTED OUTPUT</small><pre id="objectiveOutput">No execution output published.</pre></div></div>
+<div id="live-objective" class="panel"><div class="panel-title"><b>CURRENT OBJECTIVE</b><span class="tag">VERIFIED EVENT</span></div><div id="objectiveContent" class="objective-content"><div class="empty">Awaiting authenticated task data...</div></div><div class="objective-meta"><div><small>STEP</small><b id="objectiveStep">â€”</b></div><div><small>TARGET FILE</small><b id="objectiveFile">â€”</b></div><div><small>COMMAND</small><code id="objectiveCommand">â€”</code></div></div><div class="progress-track"><i id="objectiveProgress"></i></div><div class="progress-label"><span id="objectiveProgressText">PROGRESS NOT REPORTED</span><span id="objectiveStatus">WAITING</span></div><div class="output-block"><small>LAST REPORTED OUTPUT</small><pre id="objectiveOutput">No execution output published.</pre></div></div>
 <div id="execution-stream" class="panel"><div class="panel-title"><b>LIVE EXECUTION STREAM</b><span class="tag">RECENT EVENTS</span></div><div id="executionEvents" class="execution-events"><div class="empty">No published execution events.</div></div></div>
 <div class="section-head"><h3>QUICK OPERATIONS</h3><span>4 COMMANDS</span></div>
 <div class="actions">
@@ -141,28 +141,30 @@ function tick(){$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{h
 <script>
 (()=>{
 const tg=window.Telegram&&window.Telegram.WebApp;
-const ok=!!(tg&&tg.platform&&tg.platform!=='unknown'&&tg.initData);
+if(tg){try{tg.ready();tg.expand()}catch{}}
+const ok=!!(tg&&typeof tg.initData==='string'&&tg.initData.length>0);
 const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 let base='',data=null;
 const esc=v=>String(v==null?'':v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
 const blank=(a,b)=>'<div class="empty"><strong>'+esc(a)+'</strong>'+esc(b)+'</div>';
 const status=s=>(s==='ONLINE'||s==='WORKING')?'state online':'state';
 function agents(list){if(!list||!list.length)return blank('No agent events','No verified presence event has been published.');return list.map(a=>'<div class="agent"><div class="avatar">'+esc((a.name||'?').slice(0,1))+'</div><div class="agent-info"><b>'+esc(a.name)+'</b><small>'+esc(a.task||'No task details')+'</small></div><span class="'+status(a.status)+'">'+esc(a.status)+'</span></div>').join('')}
-function tasks(list,title){if(!list||!list.length)return blank(title,'No matching events have been reported.');return list.map(t=>'<div class="agent"><div class="agent-info"><b>'+esc(t.task)+'</b><small>'+esc(t.agent)+' · '+esc(t.time)+' · '+esc(t.id)+'</small><small>'+esc(t.message)+'</small></div><span class="'+status(t.status)+'">'+esc(t.status)+'</span></div>').join('')}
-function render(d){data=d;q('#mAgents').textContent=d.metrics.agentsOnline;q('#mTasks').textContent=d.metrics.activeTasks;q('#mErrors').textContent=d.metrics.errors;q('#mCompleted').textContent=d.metrics.completed;q('#agentNetwork').innerHTML=agents(d.agents);q('#agentRegistry').innerHTML=agents(d.agents);q('#activeList').innerHTML=tasks(d.activeTasks,'No active tasks');q('#historyList').innerHTML=tasks(d.history,'No completed tasks');q('#errorList').innerHTML=tasks(d.errors,'No reported errors');q('#connection').textContent='LIVE RELAY · '+new Date(d.serverTime).toLocaleTimeString('en-GB',{hour12:false});
-const current=(d.activeTasks||[])[0]||(d.recentEvents||[])[0];const set=(id,value)=>{const el=q(id);if(el)el.textContent=value||'—'};
+function tasks(list,title){if(!list||!list.length)return blank(title,'No matching events have been reported.');return list.map(t=>'<div class="agent"><div class="agent-info"><b>'+esc(t.task)+'</b><small>'+esc(t.agent)+' Â· '+esc(t.time)+' Â· '+esc(t.id)+'</small><small>'+esc(t.message)+'</small></div><span class="'+status(t.status)+'">'+esc(t.status)+'</span></div>').join('')}
+function render(d){data=d;q('#mAgents').textContent=d.metrics.agentsOnline;q('#mTasks').textContent=d.metrics.activeTasks;q('#mErrors').textContent=d.metrics.errors;q('#mCompleted').textContent=d.metrics.completed;q('#agentNetwork').innerHTML=agents(d.agents);q('#agentRegistry').innerHTML=agents(d.agents);q('#activeList').innerHTML=tasks(d.activeTasks,'No active tasks');q('#historyList').innerHTML=tasks(d.history,'No completed tasks');q('#errorList').innerHTML=tasks(d.errors,'No reported errors');q('#connection').textContent='LIVE RELAY Â· '+new Date(d.serverTime).toLocaleTimeString('en-GB',{hour12:false});
+const current=(d.activeTasks||[])[0]||(d.recentEvents||[])[0];const set=(id,value)=>{const el=q(id);if(el)el.textContent=value||'â€”'};
 set('#objectiveContent',current?current.task+' // '+current.agent:'No active objective reported');set('#objectiveStep',current?.step);set('#objectiveFile',current?.targetFile);set('#objectiveCommand',current?.command);set('#objectiveOutput',current?.output||current?.message||'No execution output published.');set('#objectiveStatus',current?.status||'IDLE');const progress=current?.progress;const bar=q('#objectiveProgress');if(bar)bar.style.width=progress===null||progress===undefined?'0%':progress+'%';set('#objectiveProgressText',progress===null||progress===undefined?'PROGRESS NOT REPORTED':progress+'% COMPLETE');
 const feed=(d.recentEvents||[]).slice(0,16);q('#executionEvents').innerHTML=feed.length?feed.map(e=>'<div class="exec-event"><span class="exec-time">'+esc(e.time)+'</span><b>'+esc(e.agent)+' // '+esc(e.status)+'</b><span>'+esc(e.step||e.message||e.task)+'</span>'+(e.command?'<code>'+esc(e.command)+'</code>':'')+(e.targetFile?'<small>'+esc(e.targetFile)+'</small>':'')+'</div>').join(''):blank('No execution events','Agents have not published detailed execution telemetry yet.');
 }
 async function sync(){if(!ok)return;try{if(!base){const c=await fetch('./api-config.json?ts='+Date.now(),{cache:'no-store'});if(!c.ok)throw Error('API config unavailable');base=(await c.json()).apiBase.replace(/\/+$/,'');if(!base.startsWith('https://'))throw Error('Invalid API endpoint')}const r=await fetch(base+'/api/snapshot',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'true'},body:JSON.stringify({initData:tg.initData}),cache:'no-store'});if(!r.ok)throw Error(r.status===401?'Telegram session expired':'Relay HTTP '+r.status);const d=await r.json();if(!d.ok)throw Error('Invalid relay response');render(d)}catch(e){q('#connection').textContent='RELAY ERROR';if(!data){q('#agentNetwork').innerHTML=blank('Private relay unavailable',e.message);q('#agentRegistry').innerHTML=blank('Connection failed',e.message)}}}
 function go(view){q('.view').forEach(x=>x.classList.toggle('active',x.id===view));q('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-command],.sync,#sync');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.command||b.dataset.sync||'refresh';const v=({active:'tasks',agents:'agents',history:'history',errors:'errors',refresh:'overview'})[a]||'overview';go(v);sync()},true);
-if(ok){sync();setInterval(sync,5000)}else{q('#agentNetwork').innerHTML=blank('Telegram authentication required','Open this page from the bot reply keyboard.')}
+if(ok){sync();setInterval(sync,5000)}else{q('#connection').textContent='TELEGRAM AUTH REQUIRED';q('#agentNetwork').innerHTML=blank('Telegram authentication required','Open this page from the bot reply keyboard.')}
 })();
 </script>
 <script>
 (()=>{const boot=document.getElementById('boot-screen');if(!boot)return;let closed=false;const close=()=>{if(closed)return;closed=true;boot.classList.add('done');setTimeout(()=>boot.remove(),350)};const timer=setTimeout(close,1500);const skip=()=>{clearTimeout(timer);close()};boot.addEventListener('click',skip,{once:true});document.addEventListener('keydown',skip,{once:true});window.addEventListener('load',()=>setTimeout(close,1500),{once:true})})();
 </script>
 </body></html>
+
 
 
