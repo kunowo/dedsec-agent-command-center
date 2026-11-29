@@ -77,6 +77,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 #overview>.primary{grid-column:3;grid-row:5}
 @media(max-width:900px){#overview{grid-template-rows:auto auto auto auto auto}#overview>.panel{grid-column:1 / -1;grid-row:3}#overview:after{grid-column:1;grid-row:4}#overview>.section-head:nth-of-type(2){grid-column:2;grid-row:4}#overview>.actions{grid-column:2;grid-row:4;align-self:end;margin-top:32px}#overview>.primary{grid-column:2;grid-row:5}}
 @media(max-width:560px){#overview>.panel,#overview:after,#overview>.section-head:nth-of-type(2),#overview>.actions,#overview>.primary{grid-column:1;grid-row:auto}#overview>.actions{margin-top:0}}
+#overview:after{display:none}
+#live-objective{grid-column:2;grid-row:3 / span 3;margin:0;min-height:210px;border:1px solid #444;border-radius:0;background:#050505;padding:12px}
+#objectiveContent{padding:8px 0;text-align:left}
+#objectiveContent .agent{border-top:1px solid #292929}
+@media(max-width:900px){#live-objective{grid-column:1;grid-row:4;min-height:150px}}
+@media(max-width:560px){#live-objective{grid-column:1;grid-row:auto;min-height:0}}
 </style>
 </head>
 <body>
@@ -95,6 +101,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;bac
 </div>
 <div class="panel"><div class="panel-title"><b>AGENT NETWORK</b><span class="tag">LOCAL RELAY</span></div>
 <div id="agentNetwork"><div class="empty">Connecting to private relay...</div></div></div>
+<div id="live-objective" class="panel"><div class="panel-title"><b>CURRENT OBJECTIVE</b><span class="tag">LIVE EVENT</span></div><div id="objectiveContent" class="empty">Awaiting authenticated task data...</div></div>
 <div class="section-head"><h3>QUICK OPERATIONS</h3><span>4 COMMANDS</span></div>
 <div class="actions">
 <button class="action" data-command="active"><span class="ico">A</span><span>Active tasks<small>Inspect current work</small></span></button>
@@ -138,6 +145,9 @@ function go(view){q('.view').forEach(x=>x.classList.toggle('active',x.id===view)
 document.addEventListener('click',e=>{const b=e.target.closest('[data-command],.sync,#sync');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const a=b.dataset.command||b.dataset.sync||'refresh';const v=({active:'tasks',agents:'agents',history:'history',errors:'errors',refresh:'overview'})[a]||'overview';go(v);sync()},true);
 if(ok){sync();setInterval(sync,5000)}else{q('#agentNetwork').innerHTML=blank('Telegram authentication required','Open this page from the bot reply keyboard.')}
 })();
+</script>
+<script>
+(()=>{const source=document.getElementById('activeList'),target=document.getElementById('objectiveContent');if(!source||!target)return;const syncObjective=()=>{const rows=[...source.querySelectorAll('.agent')];if(rows.length){target.innerHTML=rows.slice(0,3).map(x=>x.outerHTML).join('')}else{const empty=source.querySelector('.empty');target.textContent=empty?empty.textContent:'No active task event has been published.'}};new MutationObserver(syncObjective).observe(source,{childList:true,subtree:true,characterData:true});syncObjective()})();
 </script>
 <script>
 (()=>{const boot=document.getElementById('boot-screen');if(!boot)return;let closed=false;const close=()=>{if(closed)return;closed=true;boot.classList.add('done');setTimeout(()=>boot.remove(),350)};const timer=setTimeout(close,1500);const skip=()=>{clearTimeout(timer);close()};boot.addEventListener('click',skip,{once:true});document.addEventListener('keydown',skip,{once:true});window.addEventListener('load',()=>setTimeout(close,1500),{once:true})})();
